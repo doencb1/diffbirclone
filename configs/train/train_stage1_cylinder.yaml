@@ -1,0 +1,53 @@
+model:
+  swinir:
+    target: diffbir.model.swinir.SwinIR
+    params:
+      img_size: 64
+      patch_size: 1
+      in_chans: 3
+      embed_dim: 60
+      depths: [6, 6, 6, 6]
+      num_heads: [6, 6, 6, 6]
+      window_size: 8
+      mlp_ratio: 2
+      sf: 1
+      img_range: 1.0
+      upsampler: ""
+      resi_connection: "1conv"
+      unshuffle: False
+      unshuffle_scale: 1
+
+dataset:
+  train:
+    target: diffbir.dataset.paired.PairedDataset
+    params:
+      gt_dir: D:\dataset_Cylinder\train\gt
+      lq_dir: D:\dataset_Cylinder\train\lq
+      out_size: 256
+      crop_type: random
+      file_backend_cfg:
+        target: diffbir.dataset.file_backend.HardDiskBackend
+  val:
+    target: diffbir.dataset.paired.PairedDataset
+    params:
+      gt_dir: D:\dataset_Cylinder\val\gt
+      lq_dir: D:\dataset_Cylinder\val\lq
+      out_size: 256
+      crop_type: center
+      file_backend_cfg:
+        target: diffbir.dataset.file_backend.HardDiskBackend
+
+batch_transform:
+  target: diffbir.dataset.batch_transform.IdentityBatchTransform
+
+train:
+  exp_dir: experiments/cylinder_stage1
+  learning_rate: 1e-4
+  batch_size: 1
+  num_workers: 4
+  train_steps: 10000
+  log_every: 50
+  ckpt_every: 1000
+  image_every: 500
+  val_every: 1000
+  resume: ~
